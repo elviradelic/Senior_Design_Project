@@ -1,0 +1,65 @@
+# Virtual environment
+venv/
+.venv/
+
+# Environment variables
+.env
+.env.*
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# VS Code
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Videos and large media
+*.mp4
+*.avi
+*.mov
+*.mkv
+
+# Images/results if needed
+*.jpg
+*.jpeg
+*.png
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+*.log
+
+data/videos/*
+!data/videos/.gitkeep
+
+*.mp4
+
+plate_images/
+
+venv/
+__pycache__/
+*.pyc
+
+plate_images/
+
+*.mp4
+*.avi
+
+.env
+
+.vscode/
+.idea/
+
+yolov8n.pt
+best.pt
+
+*.log
