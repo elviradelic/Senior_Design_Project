@@ -1,118 +1,105 @@
-# AI-Based License Plate Recognition for Smart Traffic Monitoring
+# Smart Traffic Monitoring System
 
-## Project Overview
+## Overview
 
-This project focuses on the development of an intelligent traffic monitoring system based on artificial intelligence and computer vision techniques. The system processes traffic video input, detects vehicles in real time, localizes license plates, and enables further analysis of traffic patterns within a smart campus environment.
+Smart Traffic Monitoring System is an AI-powered vehicle access control application developed as a Bachelor's thesis project.
 
-The proposed solution is designed to support automated vehicle monitoring, data collection, and potential integration with access control systems.
+The system automatically detects vehicles from entry and exit cameras, recognizes license plates using Optical Character Recognition (OCR), verifies authorization status, tracks campus visits, and provides administrators with a real-time monitoring dashboard.
 
----
-
-## System Functionality
-
-The system is designed to include the following functionalities:
-
-* Processing video input (recorded video or live camera stream)
-* Detecting vehicles using a pretrained object detection model (YOLOv8)
-* Filtering relevant vehicle classes (car, bus, truck, motorcycle)
-* Extracting individual vehicles from video frames
-* Localizing the region of interest where the license plate is located
-* Detecting license plates within the extracted vehicle region
-* Recognizing license plate text using OCR techniques
-* Storing detected license plates along with timestamps in a database
-* Analyzing traffic patterns (e.g. vehicle frequency, peak hours)
-* Supporting integration with automated access control systems (e.g. barrier gates)
+The project combines computer vision, machine learning, database management, and web-based visualization into a complete intelligent traffic monitoring solution.
 
 ---
 
-## Technologies Used
+## Features
 
-* Python 3.11
-* OpenCV for video processing and visualization
-* Ultralytics YOLOv8 for object detection
-* OCR library (EasyOCR or similar) for text recognition
-* SQLite or relational database for data storage
-* Virtual environment (venv) for dependency management
-
----
-
-## System Workflow
-
-The system follows a multi-stage processing pipeline:
-
-1. Load video input or connect to a live camera stream
-2. Process video frame by frame
-3. Detect objects using a pretrained YOLOv8 model
-4. Filter results to include only vehicle classes
-5. Extract detected vehicles from the frame
-6. Localize the region of interest containing the license plate
-7. Detect the license plate within the vehicle region
-8. Apply OCR to extract the license plate text
-9. Store the recognized data in a database
-10. Perform traffic analysis based on collected data
+- Automatic vehicle detection from multiple camera streams
+- License plate detection using YOLOv8
+- OCR-based license plate recognition using EasyOCR
+- License plate normalization and preprocessing
+- Authorized vehicle verification
+- Blacklist verification
+- Fuzzy matching for OCR error tolerance
+- Automatic access decision generation
+- Campus visit tracking (Entry / Exit)
+- Real-time dashboard built with Streamlit
+- OCR image gallery
+- Authorized vehicle management
+- Blacklisted vehicle management
+- Vehicle group management
+- Detection history and statistics
 
 ---
 
+## System Architecture
 
-## How to Run
+The system consists of several independent modules:
 
-1. Clone the repository:
+- Dual camera processing
+- Vehicle detection
+- OCR recognition
+- Authorization engine
+- Campus visit tracking
+- PostgreSQL database
+- Streamlit dashboard
 
-```bash id="6y4c8m"
-git clone https://github.com/your-username/your-repo-name.git
-cd your-repo-name
-```
 
-2. Create a virtual environment:
 
-```bash id="1g9q7g"
-python -m venv venv
-```
+## Technologies
 
-3. Activate the environment:
-
-```bash id="8v4j9h"
-venv\Scripts\Activate.ps1
-```
-
-4. Install dependencies:
-
-```bash id="k6z1x8"
-pip install opencv-python ultralytics easyocr
-```
-
-5. Run the project:
-
-```bash id="2n5q0p"
-python main.py
-```
+| Technology | Purpose |
+|------------|---------|
+| Python | Core application |
+| OpenCV | Video processing |
+| YOLOv8 | License plate detection |
+| EasyOCR | Text recognition |
+| PostgreSQL | Database |
+| Streamlit | Dashboard |
+| pgAdmin | Database administration |
 
 ---
 
-## Notes
 
-* The current implementation includes the initial stages of the pipeline, focusing on vehicle detection and region of interest localization.
-* Additional components such as OCR, database storage, and traffic analysis are part of the overall system design.
-* The system can be extended to work with real-time RTSP/IP camera streams.
+## Machine Learning Models
 
----
+This repository does **not** include the trained model weights due to licensing and repository size limitations.
 
-## Ethical Considerations
+Download the required models before running the project:
 
-This system involves the processing of vehicle identification data. The design takes into account basic data privacy principles, including controlled access to data and responsible usage within defined system boundaries.
+- YOLOv8
+- License Plate Detection Model (`best.pt`)
 
----
-
-## Author
-
-Elvira Delić
-Final Year IT Student
+After downloading, place the model files inside the project root.
 
 ---
 
-## Project Status
 
-The project is under active development, with the core computer vision pipeline established and further system components being integrated.
+## Project Highlights
 
-## python main.py
-## streamlit run dashboard.py
+- AI-powered license plate recognition
+- Multi-camera processing
+- Real-time authorization
+- OCR stabilization
+- Partial matching algorithm
+- Campus visit lifecycle tracking
+- Administrative dashboard
+- PostgreSQL integration
+
+---
+
+## Thesis Information
+
+**Project Type**
+
+Bachelor's Thesis
+
+**Title**
+
+AI-Based License Plate Recognition for Smart Traffic Monitoring
+
+---
+
+## License
+
+This project was developed for academic purposes.
+
+The repository does not include proprietary datasets, videos, or trained model weights.
